@@ -1,0 +1,14 @@
+{% extends 'warga/base.html' %}
+{% block content %}
+
+<h2>Hapus Pengaduan</h2>
+
+<p>Apakah Anda yakin ingin menghapus laporan berjudul <b>{{ object.judul }}</b>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Ya, Hapus</button>
+    <a href="/pengaduan/" class="btn btn-secondary">Batal</a>
+</form>
+
+{% endblock %}

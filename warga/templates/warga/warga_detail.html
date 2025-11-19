@@ -1,0 +1,15 @@
+{% extends 'warga/base.html' %}
+{% block content %}
+
+<h2>Detail Warga</h2>
+
+<ul class="list-group">
+    <li class="list-group-item"><b>NIK:</b> {{ object.nik }}</li>
+    <li class="list-group-item"><b>Nama:</b> {{ object.nama_lengkap }}</li>
+    <li class="list-group-item"><b>Alamat:</b> {{ object.alamat }}</li>
+    <li class="list-group-item"><b>Telepon:</b> {{ object.no_telepon }}</li>
+</ul>
+
+<a href="/warga/" class="btn btn-secondary mt-3">Kembali</a>
+
+{% endblock %}

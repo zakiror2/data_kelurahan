@@ -1,0 +1,29 @@
+{% extends 'warga/base.html' %}
+{% block content %}
+
+<h2>Daftar Pengaduan</h2>
+
+<a href="/pengaduan/tambah/" class="btn btn-primary mb-3">Tambah Pengaduan</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Judul</th>
+        <th>Status</th>
+        <th>Pelapor</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for p in pengaduan_list %}
+    <tr>
+        <td>{{ p.judul }}</td>
+        <td>{{ p.status }}</td>
+        <td>{{ p.pelapor.nama_lengkap }}</td>
+        <td>
+            <a href="/pengaduan/ubah/{{ p.id }}/" class="btn btn-warning btn-sm">Ubah</a>
+            <a href="/pengaduan/hapus/{{ p.id }}/" class="btn btn-danger btn-sm">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

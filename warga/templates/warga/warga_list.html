@@ -1,0 +1,31 @@
+{% extends 'warga/base.html' %}
+{% block content %}
+
+<h2>Data Warga</h2>
+
+<a href="/warga/tambah/" class="btn btn-primary mb-3">Tambah Warga</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>NIK</th>
+        <th>Nama Lengkap</th>
+        <th>Alamat</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for w in warga_list %}
+    <tr>
+        <td>{{ w.nik }}</td>
+        <td>{{ w.nama_lengkap }}</td>
+        <td>{{ w.alalahamat }}</td>
+        <td>
+            <a href="/warga/{{ w.id }}/" class="btn btn-info btn-sm">Detail</a>
+            <a href="/warga/ubah/{{ w.id }}/" class="btn btn-warning btn-sm">Ubah</a>
+            <a href="/warga/hapus/{{ w.id }}/" class="btn btn-danger btn-sm">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
